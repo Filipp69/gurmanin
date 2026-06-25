@@ -1,0 +1,24 @@
+<svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M26 52C40.3594 52 52 40.3594 52 26C52 11.6406 40.3594 0 26 0C11.6406 0 0 11.6406 0 26C0 40.3594 11.6406 52 26 52Z" fill="#351F17"/>
+<g clip-path="url(#clip0_1150_14758)">
+<g clip-path="url(#clip1_1150_14758)">
+<path d="M39.6787 38.5541H13.5703V19.0541L26.6245 12.4458L39.6787 19.0541V38.5541Z" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36.375 21.2207H16.875V38.554H36.375V21.2207Z" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.541 17.4292H27.7077" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.625 32.0547H20.125V38.5547H26.625V32.0547Z" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33.125 32.0547H26.625V38.5547H33.125V32.0547Z" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.875 25.5547H23.375V32.0547H29.875V25.5547Z" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.875 32.0547V33.6797" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.375 32.0547V33.6797" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26.625 25.5547V27.1797" stroke="#F3F3F3" stroke-width="1.73333" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_1150_14758">
+<rect width="30" height="30" fill="white" transform="translate(11 10.5)"/>
+</clipPath>
+<clipPath id="clip1_1150_14758">
+<rect width="27.7333" height="27.7333" fill="white" transform="translate(12.7578 11.6333)"/>
+</clipPath>
+</defs>
+</svg>

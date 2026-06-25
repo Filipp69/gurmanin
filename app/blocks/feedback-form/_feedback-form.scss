@@ -1,0 +1,126 @@
+.feedback {
+    width: 464px;
+    flex-shrink: 0;
+    padding: 40px;
+    background-color: $color-primary;
+    color: $color-white;
+    border-radius: 40px;
+
+    @include media(max, 1280) {
+      width: 100%;
+    }
+
+    @include media(max, 767) {
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .h3 {
+      font-size: 28px;
+      text-align: center;
+      @include media(max, 767) {
+        font-size: 24px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+    }
+}
+
+.feedback-thanks {
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+
+  &.vis {
+    display: flex;
+  }
+  &__icon {
+    width: 162px;
+    height: 156px;
+    @include media(max, 991) {
+      width: 117px;
+      height: 113px;
+    }
+  }
+  &__text {
+    text-align: center;
+    color: $color-white;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 120%;
+    text-transform: uppercase;
+    @include media(max, 540) {
+      padding: 0 15px;
+    }
+  }
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    border-top-right-radius: 40px;
+    border-top-left-radius: 40px;
+    z-index: -1;
+
+    @include media(max, 991) {
+      border-top-right-radius: 20px;
+      border-top-left-radius: 20px;
+    }
+
+    img {
+      width: 100%;
+      height: 269px;
+      object-fit: cover;
+      @include media(max, 991) {
+        height: 201px;
+      }
+    }
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+
+  @include media(max, 767) {
+    gap: 16px;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__send {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-top: 13px;
+    @include media(max, 767) {
+
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 7px;
+    }
+  }
+
+  &__buttonholder {
+    @include media(max, 767) {
+      width: 100%;
+    }
+  }
+
+  &__policy {
+    display: flex;
+  }
+}
+
+.form__policy:has(.error) {
+  .policy {
+    color: $color-error;
+  }
+}

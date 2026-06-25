@@ -1,0 +1,35 @@
+.banner
+  video.banner__video(
+      autoplay
+      muted
+      playsinline
+      loop
+      preload="auto"
+      aria-hidden="true"
+      )
+      source(src="img/image-content/banner.mp4" type="video/mp4")
+  .container
+    .banner__mark
+      img(src="img/image/halal.svg", alt="halal")
+    .banner__content
+      h1.h1.banner__title Более 18 лет мы производим
+        br
+        | и доставляем мясо —
+        br
+        | от фермы прямо
+        br
+        | на ваш стол
+      p.banner__subtitle Работаем по всей России
+        br
+        | и странам ЕАЭС.
+        br
+        | Для дистрибьютеров,
+        br
+        | HoReCa и ритейла.
+      +button({
+        button: true,
+        text: "Заявка на сотрудничество",
+        class: "button--primary",
+        svgHref: '#icon-arrow',
+        "data-modal-open": "callback"
+      })

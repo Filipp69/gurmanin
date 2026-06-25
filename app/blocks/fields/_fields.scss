@@ -1,0 +1,55 @@
+.inputholder {
+  width: 100%;
+  position: relative;
+
+  &__textarea {
+    min-height: 103px;
+    @include media(max, 1600) {
+      min-height: 70px;
+    }
+  }
+
+  &__error {
+    position: absolute;
+    font-size: 10px;
+    line-height: 100%;
+    width: fit-content;
+    left: 20px;
+    bottom: 100%;
+    padding: 1px 26px;
+    background-color: $color-error;
+    color: $color-white;
+    background-color: $color-error;
+    visibility: hidden;
+    transition: opacity $transition;
+    opacity: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+  }
+
+  &.form-error {
+    & .inputholder__error {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+  &__input,
+  &__textarea {
+    width: 100%;
+    font-family: inherit;
+    padding: 15px 20px;
+    background-color: $color-white;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    color: $color-black;
+    &::placeholder {
+      color: $color-primary-op;
+    }
+    &.error {
+      border-color: $color-error !important;
+      &::placeholder {
+      color: $color-error;
+      }
+    }
+  }
+}

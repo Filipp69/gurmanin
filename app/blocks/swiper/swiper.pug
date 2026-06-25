@@ -1,0 +1,15 @@
+mixin swiper(className, paginationId, swiperData, buttons = true)
+  .swiper-container(class=className data-swiper=swiperData)
+    .swiper-wrapper
+      block
+  .swiper-controls
+      .swiper-button-prev(data-swiper-button-prev)
+        svg(width="9" height="10")
+          use(href='#icon-slider-arrow')
+
+      .swiper-pagination(data-swiper-pagination=paginationId)
+
+      .swiper-button-next(data-swiper-button-next)
+        svg(width="9" height="10")
+          use(href='#icon-slider-arrow')
+

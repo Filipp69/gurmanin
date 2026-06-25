@@ -1,0 +1,58 @@
+.burger {
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  cursor: pointer;
+  transition: $transition;
+  color: $color-primary;
+
+  @include hover {
+    span {
+      background-color: $color-primary-red;
+    }
+
+  }
+
+  span {
+    position: absolute;
+    left: 6px;
+    width: 20px;
+    height: 2px;
+    border-radius: 50px;
+    background-color: $color-white;
+    transition: transform $transition, opacity $transition, background-color $transition;
+
+    &:nth-child(1) {
+      top: 8px;
+    }
+
+    &:nth-child(2) {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &:nth-child(3) {
+      bottom: 8px;
+    }
+  }
+
+  &--open {
+    span {
+      &:nth-child(1) {
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:nth-child(3) {
+        top: 50%;
+        transform: translateY(-50%) rotate(-45deg);
+      }
+    }
+  }
+}
+

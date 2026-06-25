@@ -1,0 +1,41 @@
+footer.footer(data-lock-scroll)
+  section.section.section--footer
+    .container.footer__container
+      .footer__top
+        .footer__logo
+          a(href="/")
+            picture
+              source(srcset="img/image/logo-footer-mob.png" media="(max-width: 767px)")
+              img(src="img/image/logo-white.png" alt="Гурманин Premium Food")
+
+        nav.footer__nav
+          +nav([
+            { title: "О компании", href: "/about.html" },
+            { title: "Наши услуги", href: "/services.html" },
+            { title: "Интернет-магазин", href: "/shop.html" },
+            { title: "Розничный магазин", href: "/retail.html" },
+            { title: "Статьи и рецепты", href: "/articles.html" },
+            { title: "Контакты", href: "/contacts.html" },
+          ])(class="footer__nav-list")
+
+        .footer__contacts
+          span.footer__contacts-title Контакты
+          .footer__contacts-links
+            a.footer__contacts-phone(href="tel:88007778280") 8 (800) 777-82-80
+            a.footer__contacts-email(href="mailto:info@gurmanin.ru") info@gurmanin.ru
+          .footer__social
+            span Мы в соцсетях
+            +social
+
+      .footer__bottom
+        .footer__links
+          a(href="#") Политика конфиденциальности
+          a(href="#") Специальная оценка условий труда
+
+        p.footer__copyright © 2010-2025 ООО «Гурманин» — премиальная продукция для дома и ресторана
+
+        .footer__design
+          span Дизайн и разработка
+          a(href="https://digitalbakery.ru" target="_blank")
+            svg(width="60" height="18")
+              use(href="#icon-db-logo")

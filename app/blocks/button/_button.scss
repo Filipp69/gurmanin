@@ -1,0 +1,68 @@
+.button {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: fit-content;
+  height: 56px;
+  padding: 20px 62px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 120%;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 50px;
+  transition: background-color $transition, color  $transition;
+  border: none;
+
+  @include media(max, 1600) {
+    font-size: 18px;
+    width: 100%;
+    padding: 20px 23px;
+  }
+
+  @include media(max, 767) {
+    font-size: 16px;
+    width: 100%;
+    padding: 16px 23px;
+  }
+
+  &--primary {
+    background-color: $color-secondary;
+    color: $color-white;
+    @include hover {
+      background-color: $color-primary-red;
+    }
+    &:active {
+      background-color: #570101;
+    }
+  }
+
+  &--search-result {
+    justify-content: flex-start;
+    width: calc(100% - 34px);
+    padding: 15px 21px;
+    gap: 36px;
+    font-size: 18px;
+    line-height: 140%;
+    font-weight: 400;
+    border-radius: 10px;
+    background-color: $color-white;
+    color: $color-black;
+    @include hover {
+      background-color: $color-grey-light;
+    }
+  }
+
+  &[disabled],
+  &--disabled {
+    background-color: #505050;
+    color: #C5C5C5;
+    pointer-events: none;
+  }
+}
+
+.button * {
+  pointer-events: none;
+}

@@ -1,0 +1,26 @@
+.overlay(data-overlay="")
+
+.modal.modal--callback(data-modal="callback")
+    .modal__close(data-modal-close="")
+      svg(width="40" height="40")
+          use(href="#icon-cross")
+    .modal__container(data-scroll-container="" data-form="callback")
+        +feedbackForm
+
+.modal.card-certificates(data-modal="certificates-modal")
+              .modal__close(data-modal-close="")
+                svg(width="40" height="40")
+                    use(href="#icon-cross")
+              img.card-certificates__image
+
+.modal.modal-video(data-modal="video-modal")
+              .modal__close(data-modal-close="")
+                svg(width="40" height="40")
+                    use(href="#icon-cross")
+              video.modal__video(
+                  playsinline
+                  preload="auto"
+                  aria-hidden="true"
+                  controls
+                )
+                source(src="" type="video/mp4")

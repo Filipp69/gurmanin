@@ -1,0 +1,39 @@
+mixin feedbackForm(data)
+  .feedback
+    .feedback__form(data-form="")
+      form.form(data-validate-form="" data-form-body="")
+          h3.h3 Заявка на сотрудничество
+          .form__wrapper
+            .inputholder.form__inputholder
+                input.inputholder__input(type="text" placeholder="Ваше имя*" data-required="")
+                span.inputholder__error Обязательное поле
+            .inputholder.form__inputholder(data-custom-mask="")
+                input.inputholder__input(type="tel" placeholder="Телефон*" data-required="" data-mask-tel="")
+                span.inputholder__error Обязательное поле
+            .inputholder.form__inputholder
+                textarea.inputholder__textarea(type="text" placeholder="Текст*" data-required="")
+                span.inputholder__error Обязательное поле
+          .form__send
+            .form__buttonholder(data-form-trigger="")
+              +button({
+                button: true,
+                text: "Заявка на сотрудничество",
+                class: "button--primary",
+                svgHref: '#icon-arrow',
+                "data-form-button": "",
+                "disabled": ""
+              })
+            .form__policy
+              +checkbox({
+                required: true,
+                checked: false,
+                id: 'policy',
+              })
+              include ../policy/policy.pug
+      .feedback-thanks(data-form-thanks="")
+        .feedback-thanks__image
+          img(src="img/image/thanks-bg.jpg", alt="")
+        svg.feedback-thanks__icon(width="86" height="86")
+          use(href="#icon-check")
+        p.feedback-thanks__text Ваша заявка успешно оформлена, мы скоро с вами свяжемся
+

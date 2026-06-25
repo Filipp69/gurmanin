@@ -1,0 +1,22 @@
+.card-partners {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  padding: 24px 20px;
+  text-align: center;
+  @include media(max,767) {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  &__image {
+    width: 98px;
+    height: 98px;
+    object-fit: cover;
+    @include media(max,767) {
+      width: 60px;
+      height: 60px;
+    }
+  }
+}

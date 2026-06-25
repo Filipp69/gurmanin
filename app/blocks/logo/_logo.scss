@@ -1,0 +1,13 @@
+.logo {
+  width: 197px;
+  height: 47px;
+  @include media(max, 1080) {
+    width: 136px;
+    height: 32px;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}

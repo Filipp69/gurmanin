@@ -1,0 +1,12 @@
+.policy {
+  p {
+    font-size: 12px;
+    text-align: left;
+  }
+  a {
+    text-decoration: underline;
+    @include hover {
+      color: $color-primary-red;
+    }
+  }
+}

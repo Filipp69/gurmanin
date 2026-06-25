@@ -1,0 +1,252 @@
+.overlay {
+  position: fixed;
+  z-index: 110;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  background: rgba(20, 20, 20, 0.70);
+  backdrop-filter: blur(2.5px);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 499px;
+  width: calc(100% - 20px);
+  max-height: 99vh;
+  background-color: $color-white;
+  z-index: 111;
+  border-radius: 40px;
+
+  @include media(max, 1600) {
+    max-width: 360px;
+  }
+
+  &--callback {
+    background-image: url('../img/image/menu-bg.svg');
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+  }
+
+  &:has(.feedback-thanks.vis) {
+    .modal__close {
+      color: $color-white;
+    }
+    .feedback {
+      padding-top: 185px;
+      padding-bottom: 80px;
+      @include media(max, 991) {
+        padding-top: 141px;
+        padding-bottom: 141px;
+      }
+    }
+  }
+
+  .feedback-thanks {
+    &__text {
+      color: $color-primary;
+    }
+  }
+
+  .feedback {
+    width: 100%;
+    background-color: transparent;
+    padding: 104px 40px 113px;
+
+    @include media(max, 1600) {
+      padding: 30px 30px 60px;
+    }
+
+    @include media(max, 991) {
+      padding: 63px 15px 80px;
+    }
+
+    .h3 {
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: -16px;
+      @include media(max, 1600) {
+        margin-bottom: 0;
+        padding: 0 50px;
+      }
+      @include media(max, 767) {
+        margin-bottom: 4px;
+        padding: 0;
+      }
+    }
+
+    .form {
+      @include media(max, 1600) {
+        gap: 20px;
+      }
+    }
+
+    .form__send {
+      margin-top: 0;
+    }
+
+    .h3,
+    .policy {
+      color: $color-black;
+    }
+    .inputholder__input,
+    .inputholder__textarea {
+      background-color: $color-grey-light;
+    }
+    .checkbox__title::before {
+      border-color: $color-black;
+    }
+  }
+
+  &.card-certificates {
+    display: none;
+    height: 95vh;
+    padding-top: 85px;
+    max-width: 644px;
+    cursor: default;
+    &::after {
+      display: none;
+    }
+    @include hover {
+      background-color: $color-grey;
+    }
+    img {
+      max-height: unset;
+    }
+    @include media(max, 991) {
+      align-items: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      max-width: 100%;
+      max-height: unset;
+      padding-left: 15px;
+      padding-right: 15px;
+      @include adaptive-height;
+      border-radius: 0;
+    }
+
+    img {
+      @include media(max, 991) {
+        height: 100%;
+      }
+      @include media(max, 640) {
+        height: unset;
+        width: 100%;
+      }
+    }
+  }
+
+  @include media(max, 991) {
+    width: 100%;
+    max-width: unset;
+    border-radius: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    transform: translate(0, 100%);
+    transition: transform $transition;
+    top: auto;
+    bottom: 0;
+    left: 0;
+  }
+
+  &--vis {
+    @include media(max, 991) {
+      transform: translate(0, 0);
+    }
+  }
+
+  &__descr {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &.modal-video {
+    width: fit-content;
+    max-width: 1000px;
+    width: 100%;
+    padding: 0px;
+    max-height: 95vh;
+    top: 50%;
+    bottom: auto;
+    &.modal--vis {
+      @include media(max, 991) {
+        transform: translate(0, -50%);
+      }
+    }
+    .modal__close {
+      color: $color-white;
+    }
+  }
+
+  &__video {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  &__close {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    @include size(40px);
+    cursor: pointer;
+    z-index: 1;
+    transition: color $transition, transform $transition;
+    color: $color-black;
+
+    @include media(max, 1600) {
+      padding: 63px 15px 26px;
+    }
+
+    svg {
+      @include size(40px);
+    }
+
+    @include hover {
+      color: $color-primary-red;
+      transform: rotate(90deg);
+    }
+
+    @include media(max, 1600) {
+      padding: 0;
+      top: 20px;
+      right: 20px;
+      @include size(32px);
+      svg {
+        @include size(32px);
+      }
+    }
+  }
+  &__container {
+    width: 100%;
+    overflow: auto;
+    @include media(max, 991) {
+      padding: 0;
+    }
+  }
+  &__thanks{
+    display: none;
+    flex-direction: column;
+    gap: 30px;
+    @include size(100%);
+  }
+  &__thanks-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 110px;
+    @include media(max, 991) {
+      gap: 32px;
+    }
+    .button {
+      align-self: flex-start;
+    }
+  }
+}

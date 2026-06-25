@@ -1,0 +1,75 @@
+include ../logo/logo.pug
+include ../nav/nav.pug
+
+header.header(data-lock-scroll)
+  .container.header__container
+    .header__left
+      include ../burger/burger.pug
+      +nav([
+        { title: "Интернет-магазин", href: "#" },
+        { title: "Контакты", href: "#" },
+      ])(class="header__nav")
+    +logo("#icon-logo")(class="header__logo")
+    .inputholder.header__inputholder-search
+        img.header__search-logo(src="img/image/logo-small.svg", alt="")
+        input.inputholder__input.header__search(type="text" placeholder="Введите свой запрос")
+        svg.header__search-icon(width="32" height="32")
+          use(href="#icon-search")
+        svg.header__cross-icon(width="32" height="32")
+          use(href="#icon-cross")
+        .search-result
+          .search-result__wrapper.custom-scroll
+            span(style="display: none;") По вашему запросу ничего не найдено
+            a.search-result__item(href="#")
+              img.search-result__image(src="img/image-content/search-result.jpg", alt="")
+              .search-result__title Стриплойн Prime Халяль
+            a.search-result__item(href="#")
+              img.search-result__image(src="img/image-content/search-result.jpg", alt="")
+              .search-result__title Стриплойн Prime Халяль
+            a.search-result__item(href="#")
+              img.search-result__image(src="img/image-content/search-result.jpg", alt="")
+              .search-result__title Стриплойн Prime Халяль
+            a.search-result__item(href="#")
+              img.search-result__image(src="img/image-content/search-result.jpg", alt="")
+              .search-result__title Стриплойн Prime Халяль
+            a.search-result__item(href="#")
+              img.search-result__image(src="img/image-content/search-result.jpg", alt="")
+              .search-result__title Стриплойн Prime Халяль
+          +button({
+            button: true,
+            text: "Все результаты",
+            class: "button--search-result",
+            svgHref: '#icon-arrow',
+            "data-modal-open": "callback"
+          })
+
+    .header__right
+      .header__mail
+        a(href="mailto:info@gurmanin.ru") info@gurmanin.ru
+      .header__phone
+        a(href="tel:88007778280") 8 (800) 777-82-80
+      .header__search-btn
+        svg.search-btn-open(width="32" height="32")
+          use(href="#icon-search")
+        svg.search-btn-close(width="32" height="32" style="display: none;")
+          use(href="#icon-cross")
+
+  .menu(data-header-menu)
+    svg.menu__closer(width="40" height="40")
+      use(href="#icon-cross")
+    .menu__panel.custom-scroll
+      +nav([
+        { title: "о компании", href: "#about" },
+        { title: "наши услуги", href: "#" },
+        { title: "интернет-магазин", href: "#" },
+        { title: "Розничный магазин", href: "#" },
+        { title: "Статьи и рецепты", href: "#" },
+        { title: "Контакты", href: "#" },
+      ])(class="menu__nav")
+      .menu__contacts
+        .menu__mail
+          a(href="mailto:info@gurmanin.ru") info@gurmanin.ru
+        .menu__phone
+          a(href="tel:88007778280") 8 (800) 777-82-80
+  .header__overlay
+

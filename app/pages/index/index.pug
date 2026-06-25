@@ -1,0 +1,411 @@
+extends ../../template/template.pug
+
+block mainwrapper
+  .page
+    section.section.section--main
+        include /blocks/banner/banner
+
+    section.section
+        .container
+            .section-heading
+              h2.h2 Ассортимент выпускаемой продукции
+              p Мы помогаем бизнесу расти, обеспечивая стабильные поставки безопасной,
+                br
+                | вкусной и конкурентоспособной мясной продукции.
+
+            .products__slider
+              +swiper("swiper-products", "products-pagination", "sliderProducts", true)
+
+                each product in [1,2,3,4,5]
+                  .swiper-slide
+
+                    .card-product
+
+                      a.card-product__link(href="/")
+
+                        h3.card-product__title Мраморная говядина
+
+                        .swiper-container.card-product__slider(data-swiper="sliderProductInner")
+                          .swiper-wrapper
+
+                            .swiper-slide
+                              img.card-product__image(src="img/image-content/product-1.jpg")
+
+                            .swiper-slide
+                              img.card-product__image(src="img/image-content/product-2.jpg")
+
+                            .swiper-slide
+                              img.card-product__image(src="img/image-content/product-3.jpg")
+
+                            .swiper-slide
+                              img.card-product__image(src="img/image-content/product-4.jpg")
+                      .swiper-controls-inner
+                        .swiper-button-prev-inner
+                          svg(width="9" height="10")
+                            use(href='#icon-slider-arrow')
+                        .swiper-pagination-inner
+                        .swiper-button-next-inner
+                          svg(width="9" height="10")
+                            use(href='#icon-slider-arrow')
+
+                      .card-product__thumbs(data-swiper-thumbs)
+                        img(src="img/image-content/product-1.jpg")
+                        img(src="img/image-content/product-2.jpg")
+                        img(src="img/image-content/product-3.jpg")
+                        img(src="img/image-content/product-4.jpg")
+            +button({
+              button: true,
+              text: "Показать еще",
+              class: "button--primary products__button",
+              svgHref: '#icon-arrow',
+            })
+
+    section.section.section--grey.section-partners
+        .container
+            .section-heading
+              h2.h2 НАШИ КЛИЕНТЫ И ПАРТНЕРЫ
+              p Приглашаем к сотрудничеству. Мы уверены, что наше партнерство принесет
+                br
+                | взаимовыгодные результаты и откроет новые горизонты для обеих сторон.
+            .partners
+              +cardPartners({
+                image: '/img/image-content/partners-1.svg',
+                title: 'Региональные дистрибьютеры',
+              })
+              +cardPartners({
+                image: '/img/image-content/partners-2.svg',
+                title: 'Региональные дистрибьютеры',
+              })
+              +cardPartners({
+                image: '/img/image-content/partners-3.svg',
+                title: 'Региональные дистрибьютеры',
+              })
+              +cardPartners({
+                image: '/img/image-content/partners-4.svg',
+                title: 'Региональные дистрибьютеры',
+              })
+
+    section.section#about
+      .container.container-about
+        .about
+          .about__content
+            h2.h2 Собственное производство в Ленинградской области
+            p Мраморная говядина высоко ценится гурманами по всему миру и относится к мясу элитной группы. Её отличие заключается в равномерно распределённых жировых прослойках, которые образуются благодаря специальной технологии выращивания. Во время приготовления они растапливаются, за счёт чего блюда получаются невероятно мягкими, сочными и нежными. Купить мраморную говядину с доставкой на дом Вы можете в нашем интернет-магазине.
+          .about__cards
+
+            .about-card
+              span.about-card__number.about-card__number--accent 4000+
+              span.about-card__description РЕСТОРАНОВ-ПАРТНЕРОВ В РФ И ЕАЭС
+
+            .about-card
+              span.about-card__number 300+
+              span.about-card__description ТОНН ПРОДУКЦИИ ЕЖЕМЕСЯЧНО
+
+            .about-card
+              span.about-card__number 400+
+              span.about-card__description SKU В АССОРТИМЕНТЕ
+
+            .about-card
+              span.about-card__number.about-card__number--accent С 2006
+              span.about-card__description ГОДА ОПЫТ РАБОТЫ НА РЫНКЕ
+
+        .gallery__grid
+          .gallery__item.gallery__item--large
+            img.gallery__img(src="img/image-content/gallery-1.jpg", alt="Мраморная говядина" data-fancybox="1")
+
+          .gallery__item.gallery__item--wide
+            img.gallery__img(src="img/image-content/gallery-2.jpg", alt="Производство" data-fancybox="1")
+            .video-play(
+              data-modal-open="video-modal"
+              data-video-src="img/image-content/banner.mp4"
+              )
+              .video-play__circle
+                svg.video-play__icon(width="15" height="19")
+                    use(href="#icon-play")
+                .video-play__text
+                  img(src="img/image/video-play-text.svg", alt="Производство")
+
+          .gallery__item
+            img.gallery__img(src="img/image-content/gallery-3.jpg", alt="Ферма" data-fancybox="1")
+
+          .gallery__item
+            img.gallery__img(src="img/image-content/gallery-4.jpg", alt="Готовая продукция" data-fancybox="1")
+
+          .gallery__item
+            .gallery__link
+              svg(width="79" height="79")
+                use(href='#icon-plus')
+              .gallery__more
+                span.gallery__number 15
+                span  фото
+
+            img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+        .gallery__hidden
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+          img.gallery__img(src="img/image-content/gallery-5.jpg", alt="Ресторан" data-fancybox="1")
+
+    section.section.section--no-pt
+      .container
+        h2.h2 Сертификаты и аккредитации
+        .sertificates
+          .sertificates__main
+            .sertificates__tag.sertificates__tag--top
+              span 100%
+                br
+                | натуральный
+                br
+                | продукт
+            .sertificates__tag.sertificates__tag--bottom
+              span № 19/06.22
+            .card-certificates(data-modal-open="certificates-modal")
+                  img.card-certificates__image(
+                    src="img/image-content/sertificate-main.jpg"
+                    alt="Описание баннера"
+                    loading="eager")
+          .sertificates__slider
+            +swiper("swiper-certificates", "pagination-id", "sliderCertificates", true)
+              .swiper-slide
+                .card-certificates(data-modal-open="certificates-modal")
+                  img.card-certificates__image(
+                    src="img/image-content/certificates-1.jpg"
+                    alt="Описание баннера"
+                    loading="eager")
+              .swiper-slide
+                .card-certificates(data-modal-open="certificates-modal")
+                  img.card-certificates__image(
+                    src="img/image-content/certificates-2.jpg"
+                    alt="Описание баннера"
+                    loading="eager")
+              .swiper-slide
+                .card-certificates(data-modal-open="certificates-modal")
+                  img.card-certificates__image(
+                    src="img/image-content/certificates-1.jpg"
+                    alt="Описание баннера"
+                    loading="eager")
+              .swiper-slide
+                .card-certificates(data-modal-open="certificates-modal")
+                  img.card-certificates__image(
+                    src="img/image-content/certificates-2.jpg"
+                    alt="Описание баннера"
+                    loading="eager")
+
+    section.section.section--grey.section-logistics
+        .container
+          .logistics
+            .logistics__left
+              .logistics__logo
+                img(src="img/image/gur-auto-logo.png", alt="")
+
+              h2.h2 СОБСТВЕННАЯ ЛОГИСТИЧЕСКАЯ КОМПАНИЯ
+
+              .logistics__subtitle ДОСТАВКА ПО РФ И ЕАЭС
+
+              .logistics__text
+                p В условиях высокой конкуренции сроки и условия доставки могут решить успех всей сделки. Транспортная компания ГУРАВТО — это уверенность в том, что ваш груз прибудет вовремя, в сохранности и в строгом соответствии с заданными параметрами.
+                p Мы располагаем собственным автопарком, оснащённым термоконтролем, и обеспечиваем точное соблюдение температурного режима на всём протяжении маршрута — от склада отправителя до двери получателя.
+                p Благодаря продуманной логистике, чёткому планированию маршрутов и 24/7-мониторингу в пути, мы минимизируем риски и задержки. Для нас «забота о клиенте» — не просто лозунг, а ежедневная практика.
+
+            .logistics__right
+              .logistics__preview
+                img(src="img/image-content/logistics.jpg", alt="Логистика")
+
+                .video-play(
+                  data-modal-open="video-modal"
+                  data-video-src="img/image-content/banner.mp4"
+                )
+                  .video-play__circle
+                    svg.video-play__icon(width="15" height="19")
+                      use(href="#icon-play")
+                    .video-play__text
+                      img(src="img/image/video-play-text.svg", alt="Производство")
+
+              .logistics__cards
+                .logistics-card
+                  img(src="img/image-content/log-1.svg", alt="")
+                  h4.h4 ЕЖЕГОДНО ПЕРЕВОЗИМ БОЛЕЕ 10000 ТОНН
+
+                .logistics-card
+                  img(src="img/image-content/log-2.svg", alt="")
+                  h4.h4 СОВРЕМЕННЫЕ СКЛАДСКИЕ КОМПЛЕКСЫ В МОСКВЕ И СПБ
+
+                .logistics-card
+                  img(src="img/image-content/log-3.svg", alt="")
+                  h4.h4 ДОСТАВКА ГРУЗОВ ЗА ОДИН ДЕНЬ
+
+                .logistics-card
+                  img(src="img/image-content/log-4.svg", alt="")
+                  h4.h4 СОБСТВЕННЫЙ АВТОПАРК
+
+          .terminals
+            h3.h3 Наши терминалы
+            .terminals__maps
+              .terminals__map(data-map data-map-icon="/img/image/map-marker.svg" style="height: 211px;")
+                .map-point(data-coords="60.021442, 30.680503" data-caption="Терминал в Санкт-Петербурге")
+              .terminals__map(data-map data-map-icon="/img/image/map-marker.svg" style="height: 211px;")
+                .map-point(data-coords="60.021442, 30.680503" data-caption="Терминал в Москве")
+    section.section
+        .container
+            .section-heading
+              h2.h2 Команда
+              p Наша команда — это профессионалы, для которых важен результат.
+            .staff
+              +swiper("swiper-staff", "pagination-id", "sliderStaff", true)
+                .swiper-slide
+                  .staff-card
+                    img.staff-card__photo(
+                      src="img/image-content/staff-1.jpg"
+                      alt="Кишканев Д.С."
+                      loading="lazy")
+                    .staff-card__info
+                      p.staff-card__position Генеральный директор
+                      h3.staff-card__name Кишканев Д.С.
+
+                .swiper-slide
+                  .staff-card
+                    img.staff-card__photo(
+                      src="img/image-content/staff-2.jpg"
+                      alt="Иванкова П.С."
+                      loading="lazy")
+                    .staff-card__info
+                      p.staff-card__position Главный бухгалтер
+                      h3.staff-card__name Иванкова П.С.
+
+                .swiper-slide
+                  .staff-card
+                    img.staff-card__photo(
+                      src="img/image-content/staff-3.jpg"
+                      alt="Шинева М.Р."
+                      loading="lazy")
+                    .staff-card__info
+                      p.staff-card__position Маркетолог
+                      h3.staff-card__name Шинева М.Р.
+
+                .swiper-slide
+                  .staff-card
+                    img.staff-card__photo(
+                      src="img/image-content/staff-4.jpg"
+                      alt="Ортаев Т.В."
+                      loading="lazy")
+                    .staff-card__info
+                      p.staff-card__position Креативный директор
+                      h3.staff-card__name Ортаев Т.В.
+
+                .swiper-slide
+                  .staff-card
+                    img.staff-card__photo(
+                      src="img/image-content/staff-2.jpg"
+                      alt="Ортаев Т.В."
+                      loading="lazy")
+                    .staff-card__info
+                      p.staff-card__position Креативный директор
+                      h3.staff-card__name Ортаев Т.В.
+
+                .swiper-slide
+                  .staff-card
+                    img.staff-card__photo(
+                      src="img/image-content/staff-2.jpg"
+                      alt="Ортаев Т.В."
+                      loading="lazy")
+                    .staff-card__info
+                      p.staff-card__position Креативный директор
+                      h3.staff-card__name Ортаев Т.В.
+
+    section.section.section--no-pt
+        .container
+            .section-heading
+              h2.h2 Наш офис
+            .contacts
+              .contacts__info
+                .contacts__content
+                  .contacts__title Офис:
+                  .contacts__text Ленинградская область, г. Всеволожск, ул. Евграфова, д. 21.
+                .contacts__content
+                  .contacts__title Производство:
+                  .contacts__text Ленинградская область, Всеволожский район, городской посёлок имени Морозова.
+                .contacts__phone
+                  a(href="tel:78124385624") +7 (812) 438-56-24
+                .contacts__phone
+                  a(href="mailto:info@gurmanin.ru") info@gurmanin.ru
+
+              .contacts__map(data-map data-map-icon="/img/image/map-marker.svg" style="height: 611px;")
+                .map-point(data-coords="60.021442, 30.680503" data-caption="Офис")
+                .map-point(data-coords="59.974581, 31.034969" data-caption="Производство")
+
+    section.section.section--grey
+        .container
+          .cooperation
+            .cooperation__info
+              .section-heading
+                h2.h2 Приглашаем к сотрудничеству
+                p Мы открыты для долгосрочных партнёрств и готовы предложить:
+              .cooperation__cards
+                +swiper("swiper-cooperation", "pagination-id", "sliderCooperation", true)
+                  .swiper-slide
+                    .card-cooperation
+                      img.card-cooperation__image(
+                        src="img/image-content/cooperation-1.svg"
+                        alt="Описание баннера"
+                        loading="eager")
+                      .card-cooperation__content
+                        .card-cooperation__title
+                          h3 Поставки напрямую с завода
+                        .card-cooperation__text
+                          p без посредников и лишних наценок.
+                  .swiper-slide
+                    .card-cooperation
+                      img.card-cooperation__image(
+                        src="img/image-content/cooperation-2.svg"
+                        alt="Описание баннера"
+                        loading="eager")
+                      .card-cooperation__content
+                        .card-cooperation__title
+                          h3 Стабильное качество продукции
+                        .card-cooperation__text
+                          p многоступенчатый контроль на каждом этапе.
+                  .swiper-slide
+                    .card-cooperation
+                      img.card-cooperation__image(
+                        src="img/image-content/cooperation-3.svg"
+                        alt="Описание баннера"
+                        loading="eager")
+                      .card-cooperation__content
+                        .card-cooperation__title
+                          h3 Персональный менеджер
+                        .card-cooperation__text
+                          p личное сопровождение от первого контакта до отгрузки.
+                  .swiper-slide
+                    .card-cooperation
+                      img.card-cooperation__image(
+                        src="img/image-content/cooperation-4.svg"
+                        alt="Описание баннера"
+                        loading="eager")
+                      .card-cooperation__content
+                        .card-cooperation__title
+                          h3 Доставку по России и ЕАЭС
+                        .card-cooperation__text
+                          p надёжно и в согласованные сроки.
+                  .swiper-slide
+                    .card-cooperation
+                      img.card-cooperation__image(
+                        src="img/image-content/cooperation-5.svg"
+                        alt="Описание баннера"
+                        loading="eager")
+                      .card-cooperation__content
+                        .card-cooperation__title
+                          h3 Индивидуальные условия работы
+                        .card-cooperation__text
+                          p учитываем специфику вашего бизнеса.
+            +feedbackForm

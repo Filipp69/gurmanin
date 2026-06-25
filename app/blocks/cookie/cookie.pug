@@ -1,0 +1,13 @@
+.cookie(data-cookie data-days="30" data-lock-scroll)
+  .cookie__body
+    .cookie__text
+      p ООО «Гурманин» использует cookie (файлы с данными о прошлых посещениях сайта) для персонализации сервисов и удобства пользователей — 
+       a(href="/policy") ознакомьтесь с Политикой обработки файлов cookie
+       | . Вы можете запретить сохранение cookie в настройках своего браузера.
+    +button({
+      button: true,
+      text: "Я согласен (-на)",
+      class: "button--primary",
+      svgHref: '#icon-arrow',
+      "data-cookie-agree": ""
+    })

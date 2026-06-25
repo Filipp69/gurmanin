@@ -1,0 +1,10 @@
+mixin logo(image)
+    a.logo(href="/")&attributes(attributes)
+      svg
+        use(href=`${image}`)
+
+//- Примеры использования
+
+//- +logo("logo.svg")
+
+//- +logo("logo.svg")(class="header__logo")
